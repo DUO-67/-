@@ -1,0 +1,15 @@
+OpenAIModel:
+  model: "deepseek-chat"
+  api_key: "sk-d7b74891a3024f6fa32c6fa4d2b98f9b"
+  base_url: "https://api.deepseek.com"
+
+#GLMModel:
+#  model_url: "your_chatglm_model_url"
+#  timeout: 300
+
+
+
+
+common:
+  book: "test/test.pdf"
+  file_format: "pdf"

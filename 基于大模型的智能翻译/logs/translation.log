@@ -1,0 +1,1104 @@
+20260427 14:41:54 - MainProcess | MainThread | log_utils.test:55 - ERROR -division by zero
+20260427 14:41:54 - MainProcess | MainThread | log_utils.test:56 - ERROR -division by zero
+Traceback (most recent call last):
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\utils\log_utils.py", line 57, in <module>
+    test()
+    └ <function test at 0x000001F963856C00>
+
+> File "D:\PyCharm Project\基于大模型的智能翻译\utils\log_utils.py", line 53, in test
+    print(3/0)
+
+ZeroDivisionError: division by zero
+20260427 14:42:50 - MainProcess | MainThread | log_utils.test:56 - ERROR -division by zero
+20260427 14:42:50 - MainProcess | MainThread | log_utils.test:57 - ERROR -division by zero
+Traceback (most recent call last):
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\utils\log_utils.py", line 58, in <module>
+    test()
+    └ <function test at 0x000001D850213560>
+
+> File "D:\PyCharm Project\基于大模型的智能翻译\utils\log_utils.py", line 54, in test
+    print(3/0)
+
+ZeroDivisionError: division by zero
+20260427 14:44:26 - MainProcess | MainThread | log_utils.<module>:58 - ERROR -An error has been caught in function '<module>', process 'MainProcess' (10208), thread 'MainThread' (31568):
+Traceback (most recent call last):
+
+> File "D:\PyCharm Project\基于大模型的智能翻译\utils\log_utils.py", line 58, in <module>
+    test()
+    └ <function test at 0x00000234B97932E0>
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\utils\log_utils.py", line 54, in test
+    print(3/0)
+
+ZeroDivisionError: division by zero
+20260430 14:49:10 - MainProcess | MainThread | pdf_parser.parse_pdf:55 - DEBUG -[pdf解析之后的文本内容]: 
+Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 14:49:10 - MainProcess | MainThread | pdf_parser.parse_pdf:61 - DEBUG -[pdf解析之后的表格内容]: 
+[[['Fruit', 'Color', 'Price (USD)'], ['Apple', 'Red', '1.20'], ['Banana', 'Yellow', '0.50'], ['Orange', 'Orange', '0.80'], ['Strawberry', 'Red', '2.50'], ['Blueberry', 'Blue', '3.00'], ['Kiwi', 'Green', '1.00'], ['Mango', 'Orange', '1.50'], ['Grape', 'Purple', '2.00']]]
+20260430 14:49:10 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译给中文:Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 14:49:42 - MainProcess | MainThread | openai_model.request_model:37 - ERROR -Request timed out.
+Traceback (most recent call last):
+
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           │    │     │              └ <Request [b'POST']>
+           │    │     └ <function ConnectionPool.handle_request at 0x0000024808CC5580>
+           │    └ <ConnectionPool [Requests: 0 active, 0 queued | Connections: 0 active, 0 idle]>
+           └ <httpx.HTTPTransport object at 0x00000248089173E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               │          └ <function HTTPConnection.handle_request at 0x0000024808CC4860>
+               └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             │    │        └ <Request [b'POST']>
+             │    └ <function HTTPConnection._connect at 0x0000024808CC4900>
+             └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             │    │                │             └ {'host': 'api.openai.com', 'port': 443, 'local_address': None, 'timeout': 5.0, 'socket_options': None}
+             │    │                └ <function SyncBackend.connect_tcp at 0x0000024808C6A0C0>
+             │    └ <httpcore.SyncBackend object at 0x0000024808C17AA0>
+             └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         │              └ {<class 'TimeoutError'>: <class 'httpcore.ConnectTimeout'>, <class 'OSError'>: <class 'httpcore.ConnectError'>}
+         └ <function map_exceptions at 0x0000024808C689A0>
+  File "D:\anconda\envs\translate\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+    │    │   │     └ TimeoutError('timed out')
+    │    │   └ <method 'throw' of 'generator' objects>
+    │    └ <generator object map_exceptions at 0x000002480A885B70>
+    └ <contextlib._GeneratorContextManager object at 0x000002480A8AFFB0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+          └ <class 'httpcore.ConnectTimeout'>
+
+httpcore.ConnectTimeout: timed out
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1019, in request
+    response = self._send_request(
+               │    └ <function OpenAI._send_request at 0x00000248081EAA20>
+               └ <openai.OpenAI object at 0x0000024808BE89E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_client.py", line 400, in _send_request
+    return self._send_with_auth_retry(request, stream=stream, **kwargs)
+           │    │                     │               │         └ {}
+           │    │                     │               └ False
+           │    │                     └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+           │    └ <function OpenAI._send_with_auth_retry at 0x00000248081EA980>
+           └ <openai.OpenAI object at 0x0000024808BE89E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_client.py", line 378, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+                                     │               │         └ {}
+                                     │               └ False
+                                     └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 947, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           │    │       │    │               │         └ {}
+           │    │       │    │               └ False
+           │    │       │    └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+           │    │       └ <function Client.send at 0x00000248079D5E40>
+           │    └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000024808409EB0>
+           └ <openai.OpenAI object at 0x0000024808BE89E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               │    └ <function Client._send_handling_auth at 0x00000248079D5EE0>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000024808409EB0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               │    └ <function Client._send_handling_redirects at 0x00000248079D5F80>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000024808409EB0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               │    │                    └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+               │    └ <function Client._send_single_request at 0x00000248079D6020>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000024808409EB0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               │         │              └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+               │         └ <function HTTPTransport.handle_request at 0x00000248079B7560>
+               └ <httpx.HTTPTransport object at 0x00000248089173E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         └ <function map_httpcore_exceptions at 0x00000248079B7060>
+  File "D:\anconda\envs\translate\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+    │    │   │     └ ConnectTimeout(TimeoutError('timed out'))
+    │    │   └ <method 'throw' of 'generator' objects>
+    │    └ <generator object map_httpcore_exceptions at 0x000002480A8CD240>
+    └ <contextlib._GeneratorContextManager object at 0x000002480A8AFAD0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+          │          └ 'timed out'
+          └ <class 'httpx.ConnectTimeout'>
+
+httpx.ConnectTimeout: timed out
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\main.py", line 45, in <module>
+    translator.translate_book(file_path, file_format)
+    │          │              │          └ 'md'
+    │          │              └ 'test/test.pdf'
+    │          └ <function PDFTranslator.translate_book at 0x00000248088B04A0>
+    └ <translator.book_translator.PDFTranslator object at 0x0000024808B02720>
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\translator\book_translator.py", line 39, in translate_book
+    translation_text, status = self.model.request_model(prompt)
+                               │    │     │             └ '请翻译给中文:Test Data\nThis dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.\nThese samples...
+                               │    │     └ <function OpenAIModel.request_model at 0x0000024808206C00>
+                               │    └ <ai_model.openai_model.OpenAIModel object at 0x0000024807FD0BC0>
+                               └ <translator.book_translator.PDFTranslator object at 0x0000024808B02720>
+
+> File "D:\PyCharm Project\基于大模型的智能翻译\ai_model\openai_model.py", line 21, in request_model
+    resp = self.client.chat.completions.create(
+           │    │      │    │           └ <function Completions.create at 0x000002480A2A37E0>
+           │    │      │    └ <openai.resources.chat.completions.completions.Completions object at 0x0000024808B01760>
+           │    │      └ <openai.resources.chat.chat.Chat object at 0x0000024808CF8260>
+           │    └ <openai.OpenAI object at 0x0000024808BE89E0>
+           └ <ai_model.openai_model.OpenAIModel object at 0x0000024807FD0BC0>
+
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_utils\_utils.py", line 287, in wrapper
+    return func(*args, **kwargs)
+           │     │       └ {'model': 'deepseek-v4-flash', 'messages': [{'role': 'user', 'content': '请翻译给中文:Test Data\nThis dataset contains two test sam...
+           │     └ (<openai.resources.chat.completions.completions.Completions object at 0x0000024808B01760>,)
+           └ <function Completions.create at 0x000002480A2A36A0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1211, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x0000024808BE89E0>>
+           └ <openai.resources.chat.completions.completions.Completions object at 0x0000024808B01760>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1314, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[openai.types.chat.chat_completion_chunk.ChatCompletionChunk]
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/chat/completions', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_...
+           │    │          │    │       └ <class 'openai.types.chat.chat_completion.ChatCompletion'>
+           │    │          │    └ <function SyncAPIClient.request at 0x00000248081E2FC0>
+           │    │          └ <openai.OpenAI object at 0x0000024808BE89E0>
+           │    └ ~ResponseT
+           └ <function cast at 0x000002486454C0E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    raise APITimeoutError(request=request) from err
+          │                       └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+          └ <class 'openai.APITimeoutError'>
+
+openai.APITimeoutError: Request timed out.
+20260430 14:49:42 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 
+20260430 14:49:42 - MainProcess | MainThread | content.set_translation:35 - WARNING -当前翻译之后的文本不是字符串,请检查
+20260430 14:49:42 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：
+ [Fruit, Color, Price (USD)] [Apple, Red, 1.20] [Banana, Yellow, 0.50] [Orange, Orange, 0.80] [Strawberry, Red, 2.50] [Blueberry, Blue, 3.00] [Kiwi, Green, 1.00] [Mango, Orange, 1.50] [Grape, Purple, 2.00]
+20260430 14:50:14 - MainProcess | MainThread | openai_model.request_model:37 - ERROR -Request timed out.
+Traceback (most recent call last):
+
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           │    │     │              └ <Request [b'POST']>
+           │    │     └ <function ConnectionPool.handle_request at 0x0000024808CC5580>
+           │    └ <ConnectionPool [Requests: 0 active, 0 queued | Connections: 0 active, 0 idle]>
+           └ <httpx.HTTPTransport object at 0x00000248089173E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               │          └ <function HTTPConnection.handle_request at 0x0000024808CC4860>
+               └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             │    │        └ <Request [b'POST']>
+             │    └ <function HTTPConnection._connect at 0x0000024808CC4900>
+             └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             │    │                │             └ {'host': 'api.openai.com', 'port': 443, 'local_address': None, 'timeout': 5.0, 'socket_options': None}
+             │    │                └ <function SyncBackend.connect_tcp at 0x0000024808C6A0C0>
+             │    └ <httpcore.SyncBackend object at 0x0000024808C17AA0>
+             └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         │              └ {<class 'TimeoutError'>: <class 'httpcore.ConnectTimeout'>, <class 'OSError'>: <class 'httpcore.ConnectError'>}
+         └ <function map_exceptions at 0x0000024808C689A0>
+  File "D:\anconda\envs\translate\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+    │    │   │     └ TimeoutError('timed out')
+    │    │   └ <method 'throw' of 'generator' objects>
+    │    └ <generator object map_exceptions at 0x000002480A886D40>
+    └ <contextlib._GeneratorContextManager object at 0x000002480A8D5280>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+          └ <class 'httpcore.ConnectTimeout'>
+
+httpcore.ConnectTimeout: timed out
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1019, in request
+    response = self._send_request(
+               │    └ <function OpenAI._send_request at 0x00000248081EAA20>
+               └ <openai.OpenAI object at 0x0000024808BE89E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_client.py", line 400, in _send_request
+    return self._send_with_auth_retry(request, stream=stream, **kwargs)
+           │    │                     │               │         └ {}
+           │    │                     │               └ False
+           │    │                     └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+           │    └ <function OpenAI._send_with_auth_retry at 0x00000248081EA980>
+           └ <openai.OpenAI object at 0x0000024808BE89E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_client.py", line 378, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+                                     │               │         └ {}
+                                     │               └ False
+                                     └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 947, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           │    │       │    │               │         └ {}
+           │    │       │    │               └ False
+           │    │       │    └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+           │    │       └ <function Client.send at 0x00000248079D5E40>
+           │    └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000024808409EB0>
+           └ <openai.OpenAI object at 0x0000024808BE89E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               │    └ <function Client._send_handling_auth at 0x00000248079D5EE0>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000024808409EB0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               │    └ <function Client._send_handling_redirects at 0x00000248079D5F80>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000024808409EB0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               │    │                    └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+               │    └ <function Client._send_single_request at 0x00000248079D6020>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000024808409EB0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               │         │              └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+               │         └ <function HTTPTransport.handle_request at 0x00000248079B7560>
+               └ <httpx.HTTPTransport object at 0x00000248089173E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         └ <function map_httpcore_exceptions at 0x00000248079B7060>
+  File "D:\anconda\envs\translate\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+    │    │   │     └ ConnectTimeout(TimeoutError('timed out'))
+    │    │   └ <method 'throw' of 'generator' objects>
+    │    └ <generator object map_httpcore_exceptions at 0x000002480A823840>
+    └ <contextlib._GeneratorContextManager object at 0x000002480A8AD8B0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+          │          └ 'timed out'
+          └ <class 'httpx.ConnectTimeout'>
+
+httpx.ConnectTimeout: timed out
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\main.py", line 45, in <module>
+    translator.translate_book(file_path, file_format)
+    │          │              │          └ 'md'
+    │          │              └ 'test/test.pdf'
+    │          └ <function PDFTranslator.translate_book at 0x00000248088B04A0>
+    └ <translator.book_translator.PDFTranslator object at 0x0000024808B02720>
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\translator\book_translator.py", line 39, in translate_book
+    translation_text, status = self.model.request_model(prompt)
+    │                          │    │     │             └ '请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：\n [Fruit, Color, Price (USD)] [Apple, Red, 1.20] [Banana, Yellow, 0.50] [Orange, Orang...
+    │                          │    │     └ <function OpenAIModel.request_model at 0x0000024808206C00>
+    │                          │    └ <ai_model.openai_model.OpenAIModel object at 0x0000024807FD0BC0>
+    │                          └ <translator.book_translator.PDFTranslator object at 0x0000024808B02720>
+    └ ''
+
+> File "D:\PyCharm Project\基于大模型的智能翻译\ai_model\openai_model.py", line 21, in request_model
+    resp = self.client.chat.completions.create(
+           │    │      │    │           └ <function Completions.create at 0x000002480A2A37E0>
+           │    │      │    └ <openai.resources.chat.completions.completions.Completions object at 0x0000024808B01760>
+           │    │      └ <openai.resources.chat.chat.Chat object at 0x0000024808CF8260>
+           │    └ <openai.OpenAI object at 0x0000024808BE89E0>
+           └ <ai_model.openai_model.OpenAIModel object at 0x0000024807FD0BC0>
+
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_utils\_utils.py", line 287, in wrapper
+    return func(*args, **kwargs)
+           │     │       └ {'model': 'deepseek-v4-flash', 'messages': [{'role': 'user', 'content': '请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：\n [Fruit, Colo...
+           │     └ (<openai.resources.chat.completions.completions.Completions object at 0x0000024808B01760>,)
+           └ <function Completions.create at 0x000002480A2A36A0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1211, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x0000024808BE89E0>>
+           └ <openai.resources.chat.completions.completions.Completions object at 0x0000024808B01760>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1314, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[openai.types.chat.chat_completion_chunk.ChatCompletionChunk]
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/chat/completions', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_...
+           │    │          │    │       └ <class 'openai.types.chat.chat_completion.ChatCompletion'>
+           │    │          │    └ <function SyncAPIClient.request at 0x00000248081E2FC0>
+           │    │          └ <openai.OpenAI object at 0x0000024808BE89E0>
+           │    └ ~ResponseT
+           └ <function cast at 0x000002486454C0E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    raise APITimeoutError(request=request) from err
+          │                       └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+          └ <class 'openai.APITimeoutError'>
+
+openai.APITimeoutError: Request timed out.
+20260430 14:50:14 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 
+20260430 14:50:14 - MainProcess | MainThread | file_writer.save_book_markdown:105 - DEBUG -原文件路径是：test/test.pdf, 翻译之后的输出文件路径: test/test_translated.md
+20260430 14:50:14 - MainProcess | MainThread | file_writer.save_book_markdown:134 - INFO -MarkDown文件写入完成！
+20260430 15:08:13 - MainProcess | MainThread | pdf_parser.parse_pdf:55 - DEBUG -[pdf解析之后的文本内容]: 
+Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:08:13 - MainProcess | MainThread | pdf_parser.parse_pdf:61 - DEBUG -[pdf解析之后的表格内容]: 
+[[['Fruit', 'Color', 'Price (USD)'], ['Apple', 'Red', '1.20'], ['Banana', 'Yellow', '0.50'], ['Orange', 'Orange', '0.80'], ['Strawberry', 'Red', '2.50'], ['Blueberry', 'Blue', '3.00'], ['Kiwi', 'Green', '1.00'], ['Mango', 'Orange', '1.50'], ['Grape', 'Purple', '2.00']]]
+20260430 15:08:13 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译给中文:Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:08:45 - MainProcess | MainThread | openai_model.request_model:40 - ERROR -Request timed out.
+Traceback (most recent call last):
+
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           │    │     │              └ <Request [b'POST']>
+           │    │     └ <function ConnectionPool.handle_request at 0x0000023C698A5580>
+           │    └ <ConnectionPool [Requests: 0 active, 0 queued | Connections: 0 active, 0 idle]>
+           └ <httpx.HTTPTransport object at 0x0000023C69581130>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               │          └ <function HTTPConnection.handle_request at 0x0000023C698A4860>
+               └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             │    │        └ <Request [b'POST']>
+             │    └ <function HTTPConnection._connect at 0x0000023C698A4900>
+             └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             │    │                │             └ {'host': 'api.openai.com', 'port': 443, 'local_address': None, 'timeout': 5.0, 'socket_options': None}
+             │    │                └ <function SyncBackend.connect_tcp at 0x0000023C6983A0C0>
+             │    └ <httpcore.SyncBackend object at 0x0000023C6949EFF0>
+             └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         │              └ {<class 'TimeoutError'>: <class 'httpcore.ConnectTimeout'>, <class 'OSError'>: <class 'httpcore.ConnectError'>}
+         └ <function map_exceptions at 0x0000023C698389A0>
+  File "D:\anconda\envs\translate\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+    │    │   │     └ TimeoutError('timed out')
+    │    │   └ <method 'throw' of 'generator' objects>
+    │    └ <generator object map_exceptions at 0x0000023C6B499A80>
+    └ <contextlib._GeneratorContextManager object at 0x0000023C6B4E0800>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+          └ <class 'httpcore.ConnectTimeout'>
+
+httpcore.ConnectTimeout: timed out
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1019, in request
+    response = self._send_request(
+               │    └ <function OpenAI._send_request at 0x0000023C68D7AA20>
+               └ <openai.OpenAI object at 0x0000023C69522D20>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_client.py", line 400, in _send_request
+    return self._send_with_auth_retry(request, stream=stream, **kwargs)
+           │    │                     │               │         └ {}
+           │    │                     │               └ False
+           │    │                     └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+           │    └ <function OpenAI._send_with_auth_retry at 0x0000023C68D7A980>
+           └ <openai.OpenAI object at 0x0000023C69522D20>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_client.py", line 378, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+                                     │               │         └ {}
+                                     │               └ False
+                                     └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 947, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           │    │       │    │               │         └ {}
+           │    │       │    │               └ False
+           │    │       │    └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+           │    │       └ <function Client.send at 0x0000023C68569E40>
+           │    └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000023C6974F740>
+           └ <openai.OpenAI object at 0x0000023C69522D20>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               │    └ <function Client._send_handling_auth at 0x0000023C68569EE0>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000023C6974F740>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               │    └ <function Client._send_handling_redirects at 0x0000023C68569F80>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000023C6974F740>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               │    │                    └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+               │    └ <function Client._send_single_request at 0x0000023C6856A020>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000023C6974F740>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               │         │              └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+               │         └ <function HTTPTransport.handle_request at 0x0000023C68547560>
+               └ <httpx.HTTPTransport object at 0x0000023C69581130>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         └ <function map_httpcore_exceptions at 0x0000023C68547060>
+  File "D:\anconda\envs\translate\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+    │    │   │     └ ConnectTimeout(TimeoutError('timed out'))
+    │    │   └ <method 'throw' of 'generator' objects>
+    │    └ <generator object map_httpcore_exceptions at 0x0000023C6B4DD140>
+    └ <contextlib._GeneratorContextManager object at 0x0000023C6B4E0320>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+          │          └ 'timed out'
+          └ <class 'httpx.ConnectTimeout'>
+
+httpx.ConnectTimeout: timed out
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\main.py", line 51, in <module>
+    translator.translate_book(file_path, file_format)
+    │          │              │          └ 'md'
+    │          │              └ 'test/test.pdf'
+    │          └ <function PDFTranslator.translate_book at 0x0000023C6926C4A0>
+    └ <translator.book_translator.PDFTranslator object at 0x0000023C697E3F20>
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\translator\book_translator.py", line 39, in translate_book
+    translation_text, status = self.model.request_model(prompt)
+                               │    │     │             └ '请翻译给中文:Test Data\nThis dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.\nThese samples...
+                               │    │     └ <function OpenAIModel.request_model at 0x0000023C68D92C00>
+                               │    └ <ai_model.openai_model.OpenAIModel object at 0x0000023C69520C20>
+                               └ <translator.book_translator.PDFTranslator object at 0x0000023C697E3F20>
+
+> File "D:\PyCharm Project\基于大模型的智能翻译\ai_model\openai_model.py", line 24, in request_model
+    resp = self.client.chat.completions.create(
+           │    │      │    │           └ <function Completions.create at 0x0000023C6AEA37E0>
+           │    │      │    └ <openai.resources.chat.completions.completions.Completions object at 0x0000023C698F3BF0>
+           │    │      └ <openai.resources.chat.chat.Chat object at 0x0000023C68FFE3C0>
+           │    └ <openai.OpenAI object at 0x0000023C69522D20>
+           └ <ai_model.openai_model.OpenAIModel object at 0x0000023C69520C20>
+
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_utils\_utils.py", line 287, in wrapper
+    return func(*args, **kwargs)
+           │     │       └ {'model': 'deepseek-chat', 'messages': [{'role': 'user', 'content': '请翻译给中文:Test Data\nThis dataset contains two test samples...
+           │     └ (<openai.resources.chat.completions.completions.Completions object at 0x0000023C698F3BF0>,)
+           └ <function Completions.create at 0x0000023C6AEA36A0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1211, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x0000023C69522D20>>
+           └ <openai.resources.chat.completions.completions.Completions object at 0x0000023C698F3BF0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1314, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[openai.types.chat.chat_completion_chunk.ChatCompletionChunk]
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/chat/completions', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_...
+           │    │          │    │       └ <class 'openai.types.chat.chat_completion.ChatCompletion'>
+           │    │          │    └ <function SyncAPIClient.request at 0x0000023C68D72FC0>
+           │    │          └ <openai.OpenAI object at 0x0000023C69522D20>
+           │    └ ~ResponseT
+           └ <function cast at 0x0000023C451BC0E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    raise APITimeoutError(request=request) from err
+          │                       └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+          └ <class 'openai.APITimeoutError'>
+
+openai.APITimeoutError: Request timed out.
+20260430 15:08:45 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 
+20260430 15:08:45 - MainProcess | MainThread | content.set_translation:35 - WARNING -当前翻译之后的文本不是字符串,请检查
+20260430 15:08:45 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：
+ [Fruit, Color, Price (USD)] [Apple, Red, 1.20] [Banana, Yellow, 0.50] [Orange, Orange, 0.80] [Strawberry, Red, 2.50] [Blueberry, Blue, 3.00] [Kiwi, Green, 1.00] [Mango, Orange, 1.50] [Grape, Purple, 2.00]
+20260430 15:09:16 - MainProcess | MainThread | openai_model.request_model:40 - ERROR -Request timed out.
+Traceback (most recent call last):
+
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           │    │     │              └ <Request [b'POST']>
+           │    │     └ <function ConnectionPool.handle_request at 0x0000023C698A5580>
+           │    └ <ConnectionPool [Requests: 0 active, 0 queued | Connections: 0 active, 0 idle]>
+           └ <httpx.HTTPTransport object at 0x0000023C69581130>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               │          └ <function HTTPConnection.handle_request at 0x0000023C698A4860>
+               └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             │    │        └ <Request [b'POST']>
+             │    └ <function HTTPConnection._connect at 0x0000023C698A4900>
+             └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             │    │                │             └ {'host': 'api.openai.com', 'port': 443, 'local_address': None, 'timeout': 5.0, 'socket_options': None}
+             │    │                └ <function SyncBackend.connect_tcp at 0x0000023C6983A0C0>
+             │    └ <httpcore.SyncBackend object at 0x0000023C6949EFF0>
+             └ <HTTPConnection [CONNECTION FAILED]>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         │              └ {<class 'TimeoutError'>: <class 'httpcore.ConnectTimeout'>, <class 'OSError'>: <class 'httpcore.ConnectError'>}
+         └ <function map_exceptions at 0x0000023C698389A0>
+  File "D:\anconda\envs\translate\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+    │    │   │     └ TimeoutError('timed out')
+    │    │   └ <method 'throw' of 'generator' objects>
+    │    └ <generator object map_exceptions at 0x0000023C6B49AC50>
+    └ <contextlib._GeneratorContextManager object at 0x0000023C6B4E1BB0>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+          └ <class 'httpcore.ConnectTimeout'>
+
+httpcore.ConnectTimeout: timed out
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1019, in request
+    response = self._send_request(
+               │    └ <function OpenAI._send_request at 0x0000023C68D7AA20>
+               └ <openai.OpenAI object at 0x0000023C69522D20>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_client.py", line 400, in _send_request
+    return self._send_with_auth_retry(request, stream=stream, **kwargs)
+           │    │                     │               │         └ {}
+           │    │                     │               └ False
+           │    │                     └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+           │    └ <function OpenAI._send_with_auth_retry at 0x0000023C68D7A980>
+           └ <openai.OpenAI object at 0x0000023C69522D20>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_client.py", line 378, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+                                     │               │         └ {}
+                                     │               └ False
+                                     └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 947, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           │    │       │    │               │         └ {}
+           │    │       │    │               └ False
+           │    │       │    └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+           │    │       └ <function Client.send at 0x0000023C68569E40>
+           │    └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000023C6974F740>
+           └ <openai.OpenAI object at 0x0000023C69522D20>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               │    └ <function Client._send_handling_auth at 0x0000023C68569EE0>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000023C6974F740>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               │    └ <function Client._send_handling_redirects at 0x0000023C68569F80>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000023C6974F740>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               │    │                    └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+               │    └ <function Client._send_single_request at 0x0000023C6856A020>
+               └ <openai._base_client.SyncHttpxClientWrapper object at 0x0000023C6974F740>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               │         │              └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+               │         └ <function HTTPTransport.handle_request at 0x0000023C68547560>
+               └ <httpx.HTTPTransport object at 0x0000023C69581130>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         └ <function map_httpcore_exceptions at 0x0000023C68547060>
+  File "D:\anconda\envs\translate\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+    │    │   │     └ ConnectTimeout(TimeoutError('timed out'))
+    │    │   └ <method 'throw' of 'generator' objects>
+    │    └ <generator object map_httpcore_exceptions at 0x0000023C6B43A240>
+    └ <contextlib._GeneratorContextManager object at 0x0000023C6B4E0740>
+  File "D:\anconda\envs\translate\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+          │          └ 'timed out'
+          └ <class 'httpx.ConnectTimeout'>
+
+httpx.ConnectTimeout: timed out
+
+
+The above exception was the direct cause of the following exception:
+
+
+Traceback (most recent call last):
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\main.py", line 51, in <module>
+    translator.translate_book(file_path, file_format)
+    │          │              │          └ 'md'
+    │          │              └ 'test/test.pdf'
+    │          └ <function PDFTranslator.translate_book at 0x0000023C6926C4A0>
+    └ <translator.book_translator.PDFTranslator object at 0x0000023C697E3F20>
+
+  File "D:\PyCharm Project\基于大模型的智能翻译\translator\book_translator.py", line 39, in translate_book
+    translation_text, status = self.model.request_model(prompt)
+    │                          │    │     │             └ '请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：\n [Fruit, Color, Price (USD)] [Apple, Red, 1.20] [Banana, Yellow, 0.50] [Orange, Orang...
+    │                          │    │     └ <function OpenAIModel.request_model at 0x0000023C68D92C00>
+    │                          │    └ <ai_model.openai_model.OpenAIModel object at 0x0000023C69520C20>
+    │                          └ <translator.book_translator.PDFTranslator object at 0x0000023C697E3F20>
+    └ ''
+
+> File "D:\PyCharm Project\基于大模型的智能翻译\ai_model\openai_model.py", line 24, in request_model
+    resp = self.client.chat.completions.create(
+           │    │      │    │           └ <function Completions.create at 0x0000023C6AEA37E0>
+           │    │      │    └ <openai.resources.chat.completions.completions.Completions object at 0x0000023C698F3BF0>
+           │    │      └ <openai.resources.chat.chat.Chat object at 0x0000023C68FFE3C0>
+           │    └ <openai.OpenAI object at 0x0000023C69522D20>
+           └ <ai_model.openai_model.OpenAIModel object at 0x0000023C69520C20>
+
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_utils\_utils.py", line 287, in wrapper
+    return func(*args, **kwargs)
+           │     │       └ {'model': 'deepseek-chat', 'messages': [{'role': 'user', 'content': '请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：\n [Fruit, Color, P...
+           │     └ (<openai.resources.chat.completions.completions.Completions object at 0x0000023C698F3BF0>,)
+           └ <function Completions.create at 0x0000023C6AEA36A0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1211, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x0000023C69522D20>>
+           └ <openai.resources.chat.completions.completions.Completions object at 0x0000023C698F3BF0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1314, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[openai.types.chat.chat_completion_chunk.ChatCompletionChunk]
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/chat/completions', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_...
+           │    │          │    │       └ <class 'openai.types.chat.chat_completion.ChatCompletion'>
+           │    │          │    └ <function SyncAPIClient.request at 0x0000023C68D72FC0>
+           │    │          └ <openai.OpenAI object at 0x0000023C69522D20>
+           │    └ ~ResponseT
+           └ <function cast at 0x0000023C451BC0E0>
+  File "D:\anconda\envs\translate\Lib\site-packages\openai\_base_client.py", line 1037, in request
+    raise APITimeoutError(request=request) from err
+          │                       └ <Request('POST', 'https://api.openai.com/v1/chat/completions')>
+          └ <class 'openai.APITimeoutError'>
+
+openai.APITimeoutError: Request timed out.
+20260430 15:09:16 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 
+20260430 15:09:16 - MainProcess | MainThread | file_writer.save_book_markdown:105 - DEBUG -原文件路径是：test/test.pdf, 翻译之后的输出文件路径: test/test_translated.md
+20260430 15:09:16 - MainProcess | MainThread | file_writer.save_book_markdown:134 - INFO -MarkDown文件写入完成！
+20260430 15:14:59 - MainProcess | MainThread | pdf_parser.parse_pdf:55 - DEBUG -[pdf解析之后的文本内容]: 
+Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:14:59 - MainProcess | MainThread | pdf_parser.parse_pdf:61 - DEBUG -[pdf解析之后的表格内容]: 
+[[['Fruit', 'Color', 'Price (USD)'], ['Apple', 'Red', '1.20'], ['Banana', 'Yellow', '0.50'], ['Orange', 'Orange', '0.80'], ['Strawberry', 'Red', '2.50'], ['Blueberry', 'Blue', '3.00'], ['Kiwi', 'Green', '1.00'], ['Mango', 'Orange', '1.50'], ['Grape', 'Purple', '2.00']]]
+20260430 15:14:59 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译给中文:Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:15:02 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 测试数据  
+本数据集包含由OpenAI的AI语言模型ChatGPT提供的两个测试样本。  
+这些样本包括一个Markdown格式的表格和一段英文文本，可用于测试支持文本与表格格式的英译中翻译软件。  
+
+文本测试  
+敏捷的棕色狐狸跃过懒狗。这句全字母句至少包含英语字母表中的每一个字母一次。全字母句常被用于测试字体、键盘及其他文本相关工具。除英语外，许多其他语言也有全字母句。由于不同语言的独特特性，某些全字母句的构建难度更高。  
+
+表格测试
+20260430 15:15:02 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：
+ [Fruit, Color, Price (USD)] [Apple, Red, 1.20] [Banana, Yellow, 0.50] [Orange, Orange, 0.80] [Strawberry, Red, 2.50] [Blueberry, Blue, 3.00] [Kiwi, Green, 1.00] [Mango, Orange, 1.50] [Grape, Purple, 2.00]
+20260430 15:15:04 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 水果, 颜色, 价格（美元）, 苹果, 红色, 1.20, 香蕉, 黄色, 0.50, 橙子, 橙色, 0.80, 草莓, 红色, 2.50, 蓝莓, 蓝色, 3.00, 猕猴桃, 绿色, 1.00, 芒果, 橙色, 1.50, 葡萄, 紫色, 2.00
+20260430 15:15:04 - MainProcess | MainThread | content.set_translation:68 - DEBUG -[['水果', ' 颜色', ' 价格（美元）', ' 苹果', ' 红色', ' 1.20', ' 香蕉', ' 黄色', ' 0.50', ' 橙子', ' 橙色', ' 0.80', ' 草莓', ' 红色', ' 2.50', ' 蓝莓', ' 蓝色', ' 3.00', ' 猕猴桃', ' 绿色', ' 1.00', ' 芒果', ' 橙色', ' 1.50', ' 葡萄', ' 紫色', ' 2.00']]
+20260430 15:15:04 - MainProcess | MainThread | content.set_translation:73 - DEBUG -处理成DataFrame数据：
+   0    1        2    3    4      5   ...   21   22     23   24   25     26
+0  水果   颜色   价格（美元）   苹果   红色   1.20  ...   芒果   橙色   1.50   葡萄   紫色   2.00
+
+[1 rows x 27 columns]
+20260430 15:15:04 - MainProcess | MainThread | file_writer.save_book_markdown:105 - DEBUG -原文件路径是：test/test.pdf, 翻译之后的输出文件路径: test/test_translated.md
+20260430 15:15:04 - MainProcess | MainThread | file_writer.save_book_markdown:134 - INFO -MarkDown文件写入完成！
+20260430 15:18:40 - MainProcess | MainThread | pdf_parser.parse_pdf:55 - DEBUG -[pdf解析之后的文本内容]: 
+Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:18:40 - MainProcess | MainThread | pdf_parser.parse_pdf:61 - DEBUG -[pdf解析之后的表格内容]: 
+[[['Fruit', 'Color', 'Price (USD)'], ['Apple', 'Red', '1.20'], ['Banana', 'Yellow', '0.50'], ['Orange', 'Orange', '0.80'], ['Strawberry', 'Red', '2.50'], ['Blueberry', 'Blue', '3.00'], ['Kiwi', 'Green', '1.00'], ['Mango', 'Orange', '1.50'], ['Grape', 'Purple', '2.00']]]
+20260430 15:18:40 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译给中文:Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:18:43 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 测试数据  
+本数据集包含由OpenAI的AI语言模型ChatGPT提供的两个测试样本。  
+这些样本包括一个Markdown表格和一段英文文本，可用于测试支持文本与表格格式的英译中翻译软件。  
+
+文本测试  
+敏捷的棕色狐狸跃过懒狗。这句全字母句包含英语字母表中的每一个字母至少一次。全字母句常用于测试字体、键盘及其他文本相关工具。除英语外，许多其他语言也有全字母句。由于语言特性的差异，某些语言的全字母句更难以构建。  
+
+表格测试
+20260430 15:18:43 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：
+ [Fruit, Color, Price (USD)] [Apple, Red, 1.20] [Banana, Yellow, 0.50] [Orange, Orange, 0.80] [Strawberry, Red, 2.50] [Blueberry, Blue, 3.00] [Kiwi, Green, 1.00] [Mango, Orange, 1.50] [Grape, Purple, 2.00]
+20260430 15:18:45 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 水果, 颜色, 价格（美元）, 苹果, 红色, 1.20, 香蕉, 黄色, 0.50, 橙子, 橙色, 0.80, 草莓, 红色, 2.50, 蓝莓, 蓝色, 3.00, 猕猴桃, 绿色, 1.00, 芒果, 橙色, 1.50, 葡萄, 紫色, 2.00
+20260430 15:18:45 - MainProcess | MainThread | content.set_translation:69 - DEBUG -[['水果', ' 颜色', ' 价格（美元）', ' 苹果', ' 红色', ' 1.20', ' 香蕉', ' 黄色', ' 0.50', ' 橙子', ' 橙色', ' 0.80', ' 草莓', ' 红色', ' 2.50', ' 蓝莓', ' 蓝色', ' 3.00', ' 猕猴桃', ' 绿色', ' 1.00', ' 芒果', ' 橙色', ' 1.50', ' 葡萄', ' 紫色', ' 2.00']]
+20260430 15:18:45 - MainProcess | MainThread | content.set_translation:74 - DEBUG -处理成DataFrame数据：
+   0    1        2    3    4      5   ...   21   22     23   24   25     26
+0  水果   颜色   价格（美元）   苹果   红色   1.20  ...   芒果   橙色   1.50   葡萄   紫色   2.00
+
+[1 rows x 27 columns]
+20260430 15:18:45 - MainProcess | MainThread | file_writer.save_book_markdown:105 - DEBUG -原文件路径是：test/test.pdf, 翻译之后的输出文件路径: test/test_translated.md
+20260430 15:18:45 - MainProcess | MainThread | file_writer.save_book_markdown:134 - INFO -MarkDown文件写入完成！
+20260430 15:23:42 - MainProcess | MainThread | pdf_parser.parse_pdf:55 - DEBUG -[pdf解析之后的文本内容]: 
+Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:23:42 - MainProcess | MainThread | pdf_parser.parse_pdf:62 - DEBUG -[pdf解析之后的表格内容]: 
+[['Fruit', 'Color', 'Price (USD)'], ['Apple', 'Red', '1.20'], ['Banana', 'Yellow', '0.50'], ['Orange', 'Orange', '0.80'], ['Strawberry', 'Red', '2.50'], ['Blueberry', 'Blue', '3.00'], ['Kiwi', 'Green', '1.00'], ['Mango', 'Orange', '1.50'], ['Grape', 'Purple', '2.00']]
+20260430 15:23:42 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译给中文:Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:23:45 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 测试数据  
+本数据集包含由OpenAI的AI语言模型ChatGPT提供的两个测试样本。  
+这些样本包括一个Markdown格式的表格和一段英文文本，可用于测试支持文本与表格格式的英译中翻译软件。  
+
+文本测试  
+"The quick brown fox jumps over the lazy dog." 这句全字母句包含英语字母表中的每一个字母至少一次。全字母句常用于测试字体、键盘及其他文本相关工具。除英语外，许多其他语言也存在全字母句。由于不同语言的特性差异，有些全字母句的构建难度更高。  
+
+表格测试
+20260430 15:23:45 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：
+      Fruit  Color Price (USD)
+     Apple    Red        1.20
+    Banana Yellow        0.50
+    Orange Orange        0.80
+Strawberry    Red        2.50
+ Blueberry   Blue        3.00
+      Kiwi  Green        1.00
+     Mango Orange        1.50
+     Grape Purple        2.00
+20260430 15:23:46 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 水果，颜色，价格（美元）  
+苹果，红色，1.20  
+香蕉，黄色，0.50  
+橙子，橙色，0.80  
+草莓，红色，2.50  
+蓝莓，蓝色，3.00  
+猕猴桃，绿色，1.00  
+芒果，橙色，1.50  
+葡萄，紫色，2.00
+20260430 15:23:46 - MainProcess | MainThread | content.set_translation:69 - DEBUG -[['水果', '颜色', '价格（美元）'], ['苹果', '红色', '1.20'], ['香蕉', '黄色', '0.50'], ['橙子', '橙色', '0.80'], ['草莓', '红色', '2.50'], ['蓝莓', '蓝色', '3.00'], ['猕猴桃', '绿色', '1.00'], ['芒果', '橙色', '1.50'], ['葡萄', '紫色', '2.00']]
+20260430 15:23:46 - MainProcess | MainThread | content.set_translation:74 - DEBUG -处理成DataFrame数据：
+     0   1       2
+0   水果  颜色  价格（美元）
+1   苹果  红色    1.20
+2   香蕉  黄色    0.50
+3   橙子  橙色    0.80
+4   草莓  红色    2.50
+5   蓝莓  蓝色    3.00
+6  猕猴桃  绿色    1.00
+7   芒果  橙色    1.50
+8   葡萄  紫色    2.00
+20260430 15:23:46 - MainProcess | MainThread | file_writer.save_book_markdown:105 - DEBUG -原文件路径是：test/test.pdf, 翻译之后的输出文件路径: test/test_translated.md
+20260430 15:23:46 - MainProcess | MainThread | file_writer.save_book_markdown:134 - INFO -MarkDown文件写入完成！
+20260430 15:25:25 - MainProcess | MainThread | pdf_parser.parse_pdf:55 - DEBUG -[pdf解析之后的文本内容]: 
+Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:25:25 - MainProcess | MainThread | pdf_parser.parse_pdf:62 - DEBUG -[pdf解析之后的表格内容]: 
+[['Fruit', 'Color', 'Price (USD)'], ['Apple', 'Red', '1.20'], ['Banana', 'Yellow', '0.50'], ['Orange', 'Orange', '0.80'], ['Strawberry', 'Red', '2.50'], ['Blueberry', 'Blue', '3.00'], ['Kiwi', 'Green', '1.00'], ['Mango', 'Orange', '1.50'], ['Grape', 'Purple', '2.00']]
+20260430 15:25:25 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译给中文:Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:25:28 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 测试数据  
+本数据集包含由OpenAI的AI语言模型ChatGPT提供的两个测试样本。  
+这些样本包括一个Markdown格式的表格和一段英文文本，可用于测试支持文本和表格格式的英译中翻译软件。  
+
+**文本测试**  
+敏捷的棕色狐狸跳过了懒狗。这句全字母句至少包含了英语字母表中的每个字母一次。全字母句常用于测试字体、键盘及其他与文本相关的工具。除英语外，许多其他语言中也存在全字母句。由于不同语言的特性差异，某些全字母句的构造更为困难。  
+
+**表格测试**
+20260430 15:25:28 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：
+      Fruit  Color Price (USD)
+     Apple    Red        1.20
+    Banana Yellow        0.50
+    Orange Orange        0.80
+Strawberry    Red        2.50
+ Blueberry   Blue        3.00
+      Kiwi  Green        1.00
+     Mango Orange        1.50
+     Grape Purple        2.00
+20260430 15:25:30 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 水果, 颜色, 价格（美元）  
+苹果, 红色, 1.20  
+香蕉, 黄色, 0.50  
+橙子, 橙色, 0.80  
+草莓, 红色, 2.50  
+蓝莓, 蓝色, 3.00  
+猕猴桃, 绿色, 1.00  
+芒果, 橙色, 1.50  
+葡萄, 紫色, 2.00
+20260430 15:25:30 - MainProcess | MainThread | content.set_translation:69 - DEBUG -[['水果', ' 颜色', ' 价格（美元）'], ['苹果', ' 红色', ' 1.20'], ['香蕉', ' 黄色', ' 0.50'], ['橙子', ' 橙色', ' 0.80'], ['草莓', ' 红色', ' 2.50'], ['蓝莓', ' 蓝色', ' 3.00'], ['猕猴桃', ' 绿色', ' 1.00'], ['芒果', ' 橙色', ' 1.50'], ['葡萄', ' 紫色', ' 2.00']]
+20260430 15:25:30 - MainProcess | MainThread | content.set_translation:74 - DEBUG -处理成DataFrame数据：
+     0    1        2
+0   水果   颜色   价格（美元）
+1   苹果   红色     1.20
+2   香蕉   黄色     0.50
+3   橙子   橙色     0.80
+4   草莓   红色     2.50
+5   蓝莓   蓝色     3.00
+6  猕猴桃   绿色     1.00
+7   芒果   橙色     1.50
+8   葡萄   紫色     2.00
+20260430 15:25:30 - MainProcess | MainThread | file_writer.save_book_pdf:46 - DEBUG -pdf原文件路径是：test/test.pdf, 翻译之后的输出文件路径: test/test_translated.pdf
+20260430 15:25:30 - MainProcess | MainThread | file_writer.save_book_pdf:92 - INFO -pdf文件写入完成！
+20260430 15:29:04 - MainProcess | MainThread | pdf_parser.parse_pdf:55 - DEBUG -[pdf解析之后的文本内容]: 
+Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:29:04 - MainProcess | MainThread | pdf_parser.parse_pdf:62 - DEBUG -[pdf解析之后的表格内容]: 
+[['Fruit', 'Color', 'Price (USD)'], ['Apple', 'Red', '1.20'], ['Banana', 'Yellow', '0.50'], ['Orange', 'Orange', '0.80'], ['Strawberry', 'Red', '2.50'], ['Blueberry', 'Blue', '3.00'], ['Kiwi', 'Green', '1.00'], ['Mango', 'Orange', '1.50'], ['Grape', 'Purple', '2.00']]
+20260430 15:29:04 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译给中文:Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:29:07 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 测试数据  
+本数据集包含由OpenAI的AI语言模型ChatGPT提供的两个测试样本。  
+这些样本包括一个Markdown格式表格和一段英文文本，可用于测试支持文本与表格格式的英译中翻译软件。  
+
+文本测试  
+敏捷的棕色狐狸跳过了懒狗。这句全字母句包含了英语字母表中的每一个字母至少一次。全字母句常被用于测试字体、键盘及其他文本相关工具。除英语外，许多其他语言也有全字母句。由于语言特性的差异，某些语言的全字母句构造难度更高。  
+
+表格测试
+20260430 15:29:07 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：
+      Fruit  Color Price (USD)
+     Apple    Red        1.20
+    Banana Yellow        0.50
+    Orange Orange        0.80
+Strawberry    Red        2.50
+ Blueberry   Blue        3.00
+      Kiwi  Green        1.00
+     Mango Orange        1.50
+     Grape Purple        2.00
+20260430 15:29:08 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 水果,颜色,价格（美元）  
+苹果,红色,1.20  
+香蕉,黄色,0.50  
+橙子,橙色,0.80  
+草莓,红色,2.50  
+蓝莓,蓝色,3.00  
+猕猴桃,绿色,1.00  
+芒果,橙色,1.50  
+葡萄,紫色,2.00
+20260430 15:29:08 - MainProcess | MainThread | content.set_translation:69 - DEBUG -[['水果', '颜色', '价格（美元）'], ['苹果', '红色', '1.20'], ['香蕉', '黄色', '0.50'], ['橙子', '橙色', '0.80'], ['草莓', '红色', '2.50'], ['蓝莓', '蓝色', '3.00'], ['猕猴桃', '绿色', '1.00'], ['芒果', '橙色', '1.50'], ['葡萄', '紫色', '2.00']]
+20260430 15:29:08 - MainProcess | MainThread | content.set_translation:74 - DEBUG -处理成DataFrame数据：
+     0   1       2
+0   水果  颜色  价格（美元）
+1   苹果  红色    1.20
+2   香蕉  黄色    0.50
+3   橙子  橙色    0.80
+4   草莓  红色    2.50
+5   蓝莓  蓝色    3.00
+6  猕猴桃  绿色    1.00
+7   芒果  橙色    1.50
+8   葡萄  紫色    2.00
+20260430 15:29:08 - MainProcess | MainThread | file_writer.save_book_pdf:46 - DEBUG -pdf原文件路径是：test/test.pdf, 翻译之后的输出文件路径: test/test_translated.pdf
+20260430 15:29:34 - MainProcess | MainThread | pdf_parser.parse_pdf:55 - DEBUG -[pdf解析之后的文本内容]: 
+Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:29:34 - MainProcess | MainThread | pdf_parser.parse_pdf:62 - DEBUG -[pdf解析之后的表格内容]: 
+[['Fruit', 'Color', 'Price (USD)'], ['Apple', 'Red', '1.20'], ['Banana', 'Yellow', '0.50'], ['Orange', 'Orange', '0.80'], ['Strawberry', 'Red', '2.50'], ['Blueberry', 'Blue', '3.00'], ['Kiwi', 'Green', '1.00'], ['Mango', 'Orange', '1.50'], ['Grape', 'Purple', '2.00']]
+20260430 15:29:34 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译给中文:Test Data
+This dataset contains two test samples provided by ChatGPT, an AI language model by OpenAI.
+These samples include a markdown table and an English text passage, which can be used to test an
+English-to-Chinese translation software supporting both text and table formats.
+Text testing
+The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English
+alphabet at least once. Pangrams are often used to test fonts, keyboards, and other text-related
+tools. In addition to English, there are pangrams in many other languages. Some pangrams are more
+difficult to construct due to the unique characteristics of the language.
+Table Testing
+20260430 15:29:37 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 测试数据  
+本数据集包含两个由OpenAI的AI语言模型ChatGPT提供的测试样本。  
+这些样本包括一个Markdown表格和一段英文文本，可用于测试支持文本与表格格式的英译中翻译软件。  
+
+文本测试  
+敏捷的棕色狐狸跳过了懒狗。这句全字母句至少包含英语字母表中的每个字母一次。全字母句常被用于测试字体、键盘及其他文本相关工具。除英语外，许多其他语言中也存在全字母句。由于不同语言的特性差异，某些语言的全字母句更难构造。  
+
+表格测试
+20260430 15:29:37 - MainProcess | MainThread | book_translator.translate_book:38 - DEBUG -大语言模型的提示信息:请翻译成中文，每个元素之间用逗号隔开，以非MarkDown的表格形式返回：
+      Fruit  Color Price (USD)
+     Apple    Red        1.20
+    Banana Yellow        0.50
+    Orange Orange        0.80
+Strawberry    Red        2.50
+ Blueberry   Blue        3.00
+      Kiwi  Green        1.00
+     Mango Orange        1.50
+     Grape Purple        2.00
+20260430 15:29:39 - MainProcess | MainThread | book_translator.translate_book:41 - DEBUG -翻译之后的内容是: 
+ 水果, 颜色, 价格（美元）  
+苹果, 红色, 1.20  
+香蕉, 黄色, 0.50  
+橙子, 橙色, 0.80  
+草莓, 红色, 2.50  
+蓝莓, 蓝色, 3.00  
+猕猴桃, 绿色, 1.00  
+芒果, 橙色, 1.50  
+葡萄, 紫色, 2.00
+20260430 15:29:39 - MainProcess | MainThread | content.set_translation:69 - DEBUG -[['水果', ' 颜色', ' 价格（美元）'], ['苹果', ' 红色', ' 1.20'], ['香蕉', ' 黄色', ' 0.50'], ['橙子', ' 橙色', ' 0.80'], ['草莓', ' 红色', ' 2.50'], ['蓝莓', ' 蓝色', ' 3.00'], ['猕猴桃', ' 绿色', ' 1.00'], ['芒果', ' 橙色', ' 1.50'], ['葡萄', ' 紫色', ' 2.00']]
+20260430 15:29:39 - MainProcess | MainThread | content.set_translation:74 - DEBUG -处理成DataFrame数据：
+     0    1        2
+0   水果   颜色   价格（美元）
+1   苹果   红色     1.20
+2   香蕉   黄色     0.50
+3   橙子   橙色     0.80
+4   草莓   红色     2.50
+5   蓝莓   蓝色     3.00
+6  猕猴桃   绿色     1.00
+7   芒果   橙色     1.50
+8   葡萄   紫色     2.00
+20260430 15:29:39 - MainProcess | MainThread | file_writer.save_book_pdf:46 - DEBUG -pdf原文件路径是：test/test.pdf, 翻译之后的输出文件路径: test/test_translated.pdf
+20260430 15:29:39 - MainProcess | MainThread | file_writer.save_book_pdf:92 - INFO -pdf文件写入完成！
